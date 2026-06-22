@@ -20,7 +20,7 @@ Run settings reflected here: hz = 20, chunk = 1800 s (36000 rows/full chunk), mi
 
 ## Per-gas columns
 
-The block below repeats once per scalar, with `{gas}` replaced by the lowercased label. In this run: N2O -> `n2o_*`, CH4 -> `ch4_*`.
+The block below repeats once per scalar, with `{gas}` replaced by the lowercased label. In this run: CH4 -> `ch4_*`, N2O -> `n2o_*`, H2O -> `h2o_*`.
 
 | Column | Description |
 |---|---|
