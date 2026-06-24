@@ -1,8 +1,8 @@
 ;EDDYPRO_PROCESSING
 [Project]
 creation_date=2024-04-16T13:39:36
-last_change_date=2025-08-18T23:23:49
-file_name=CH-CHA_2020_4+5_2021_1_[QCL]_R350-A+IRGA75-A+QCL-A.eddypro
+last_change_date=2026-06-23T13:38:47
+file_name=F:/CURRENT/CHA_TIMELAG-COMPARISON_2021/2-FLUXRUN/QCL-4_CONSTANT_2021_1.eddypro
 run_mode=0
 run_fcc=0
 project_title=CH-CHA
@@ -12,7 +12,7 @@ project_id=
 file_type=1
 file_prototype=
 use_pfile=1
-proj_file=
+proj_file=F:/CURRENT/CHA_TIMELAG-COMPARISON_2021/2-FLUXRUN/QCL-4_CONSTANT_2021_1.metadata
 use_dyn_md_file=0
 dyn_metadata_file=
 binary_hnlines=-1
@@ -55,7 +55,7 @@ fix_out_format=0
 err_label=-9999.0
 qc_meth=1
 use_biom=2
-biom_file=F:/CURRENT/CHA/FP2024.1/2020_4+5_2021_1/2-FLUXRUN/CH-CHA_2005-2023_meteo_aux.csv
+biom_file=F:/CURRENT/CHA_TIMELAG-COMPARISON_2021/2-FLUXRUN/CH-CHA_2005-2024_meteo_aux.csv
 biom_dir=
 biom_rec=0
 biom_ext=.txt
@@ -381,12 +381,12 @@ biom_use_native_header=1
 biom_hlines=2
 biom_separator=comma
 biom_tstamp_ref=end
-biom_ta=6
-biom_pa=4
-biom_rh=3
-biom_rg=5
-biom_lwin=2
-biom_ppfd=7
+biom_ta=7
+biom_pa=5
+biom_rh=4
+biom_rg=6
+biom_lwin=3
+biom_ppfd=8
 
 [RawProcess_WindDirectionFilter]
 wdf_apply=0
