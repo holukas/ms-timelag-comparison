@@ -60,8 +60,10 @@ by deleting it, and say so in `index.md`.
 Numbered notebooks are the pipeline itself. A `SUPPL_` prefix marks a supplementary
 notebook: it hangs off a numbered one, reads a stage that already exists and writes
 only figures, so it never takes a stage number of its own. Its figures carry a
-matching `suppl_` filename prefix. There is one so far,
-`SUPPL_level1_lag_diagnostics.ipynb` (supplement to `03`).
+matching `suppl_` filename prefix. There are two:
+`SUPPL_level1_lag_diagnostics.ipynb` (supplement to `03`) and
+`SUPPL_qc_lowflux_bias.ipynb` (supplement to `09`, described in
+`docs/low-flux-bias.md`).
 
 ### Data stages
 
@@ -202,8 +204,9 @@ series per variant, and writes a single file,
 `data/02-level1_merged_parquet/level1_merged.parquet` (an `ANALYZER` column plus,
 per variant and gas, a merged flux column `FN2O_V1` … and a merged lag column
 `N2O_TLAG_USED_V1` …, the lag masked to the records that carry a flux). `03` reads
-only that file and writes the raw-flux figures (`figures/03_merged_*.png`), the
-Level-1 version of `08` (merged full-year raw flux, time lag, lag histogram). `04`
+only that file and writes the time-lag comparison before quality control
+(`figures/03_timelag_comparison_*.png` / `.pdf`), the Level-1 version of `08`, same
+layout and rows, for the documentation only. `04`
 is the Level-1 version of `09` (raw flux distribution and cumulative budget); it
 reads the same merged file, splitting the campaigns apart again on the `ANALYZER`
 column because its budgets are paired within an analyzer, and writes
@@ -217,14 +220,18 @@ tables (the chain needs the EddyPro flag and `USTAR` columns) and writes
 end it also renders inline overview figures per gas (a date/time heatmap grid and
 a time-series grid of the CUT_50 QC flux for every variant, both analyzers); those
 overviews are shown inline only and are not saved to `figures/`. Figure creation is
-consolidated into two notebooks that both read the chain output. `08` merges the
-two analyzers' QC fluxes, which cover complementary halves of 2021 (QCL is
-campaign 2021_1, LGR is 2021_2), into one continuous full-year series per variant,
-then plots the merged flux, time lag used, and a per-instrument lag histogram
-(0.05 s EddyPro tlag raster, the two instruments overlaid), one figure per gas
-(`figures/08_*.png`); the time lag is masked to the records where the QC flux
-survives, so the lag row, histogram and mode describe exactly the records in the
-flux row. `09` is the single place the cumulative comparison is produced, one
+consolidated into two notebooks that both read the chain output. `08` draws the
+paper figure, one per gas (`figures/08_timelag_comparison_*.png` at 600 dpi and
+`.pdf`; N₂O for the main text, CH₄ for the supplement): rows PWB$^{OPT}$
+(reference, shaded), CM + default, CM$^{CTR}$ and constant lag (`*-1` is left out,
+it differs from `*-2` by under one percentage point after QC); columns the
+half-hourly flux (difference to PWB$^{OPT}$ in the method rows, symmetric log
+axes, Σ labels with the measured sums and the paired % difference), the
+half-hourly time lag (square-root axis) and the lag distribution. Only half-hours
+that pass QC in all four runs are used, and the notebook prints the numbers for the
+caption (sums with 7-day block-bootstrap CIs, n per run, lag shares more than
+0.5 s from PWB$^{OPT}$ before and after QC). The figure code is shared with `03`:
+both notebooks were generated from one source, so a layout change goes into both. `09` is the single place the cumulative comparison is produced, one
 figure per gas with two rows: the half-hourly flux density distribution per
 variant on top (kernel-density line, fixed x-range per gas, PWB$^{OPT}$ drawn as a
 grey shaded reference area), and the running QC-flux budget per variant over the
@@ -234,6 +241,11 @@ beside `03` rather than in the numbered chain: it reads the same merged file
 (`02-`) along the time lag instead of along time (off-mode share of the lag by
 month and hour, joint density of flux and lag used, pairwise lag-agreement and
 budget-difference matrices) and writes `figures/suppl_lagdiag_*.png`.
+`SUPPL_qc_lowflux_bias` sits beside `09`: it reads the chain output (`05-`), keeps
+the half-hours valid in the PWB$^{OPT}$, CM + default, CM$^{CTR}$ and constant-lag
+runs, splits each instrument's weeks into terciles of the weekly mean reference
+flux, and plots the mean flux difference to PWB$^{OPT}$ per class with a
+week-bootstrap CI (`figures/suppl_lowflux_bias.png`).
 Notebook numbers `06` and `07`
 are intentionally unused (earlier retired plots: the per-analyzer QC figures and
 other intermediates). The chain

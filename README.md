@@ -62,9 +62,10 @@ The notebooks run in order; each stage feeds the next:
 2. `02_level1_merged_analyzers.ipynb` merges the two analyzers into one continuous
    full-year table of Level-1 fluxes and time lags, before quality control
    (`01-… → 02-…`). A data step only: it draws nothing and writes one file.
-3. `03_level1_merged_figures.ipynb` draws that merged table (`02-`), one figure per
-   gas: raw flux, time lag used, and lag histogram (`figures/03_merged_*.png`). The
-   pre-QC counterpart of notebook 08.
+3. `03_level1_merged_figures.ipynb` draws the time-lag comparison on that merged
+   table (`02-`), before quality control, one figure per gas
+   (`figures/03_timelag_comparison_*.png` and `.pdf`). The pre-QC counterpart of
+   notebook 08, for the documentation.
 4. `04_level1_cumulative_fluxes.ipynb` builds the flux distribution and cumulative
    budget from the same merged table (`02-`), one figure per gas
    (`figures/04_cumulative_*.png`). The pre-QC counterpart of notebook 09.
@@ -74,12 +75,13 @@ The notebooks run in order; each stage feeds the next:
    fluxes (`01-… → 05-…`). It saves data files only; the overview plots it draws
    at the end (a heatmap grid and a CUT_50 time-series grid per gas) are shown
    inline on the page and not written to `figures/`.
-6. `08_merged_analyzers_full_year.ipynb` merges the two analyzers (QCL and LGR
-   cover complementary halves of 2021) into one full-year series per variant and
-   plots the flux, time lag used, and a per-instrument lag histogram (0.05 s
-   raster), one figure per gas (`figures/08_*.png`). The time lag is masked to the
-   records whose QC flux survives, so the lag row and histogram describe exactly
-   the records shown in the flux row.
+6. `08_merged_analyzers_full_year.ipynb` draws the paper figure, one per gas
+   (`figures/08_timelag_comparison_*.png` at 600 dpi and `.pdf`): rows are
+   PWB$^{OPT}$ (reference), CM + default, CM$^{CTR}$ and the constant lag; columns
+   are the half-hourly flux (difference to PWB$^{OPT}$ in the method rows, with the
+   measured sums), the half-hourly time lag and the lag distribution. Only
+   half-hours that pass QC in all four runs are used. It also prints the numbers
+   for the figure caption.
 7. `09_cumulative_qc_fluxes.ipynb` builds one figure per gas with two rows: the
    half-hourly flux density distribution per variant on top, and the running
    quality-controlled budget per variant below (QCL and LGR panels), as a

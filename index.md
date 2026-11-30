@@ -57,17 +57,22 @@ The notebooks run in order, each stage reading the output of the previous one:
    saves them as Parquet (`00-` to `01-`).
 2. **02** merges the two campaigns into one continuous full-year table of
    Level-1 fluxes and time lags, before quality control (`01-` to `02-`).
-3. **03** draws that merged table: raw flux, time lag used, and the lag
-   distribution per instrument, one figure per gas.
+3. **03** draws the time-lag comparison on that merged table, before quality
+   control: one figure per gas, the same layout as notebook 08.
 4. **04** derives the flux distribution and the cumulative budget from the same
    table, one figure per gas.
 5. **05** applies the diive flux processing chain (L2 quality flags, L3.1
    storage, L3.2 outlier removal, L3.3 USTAR filtering) to every version and gas
    (`01-` to `05-`).
-6. **08** repeats the figures of notebook 03 on the quality-controlled fluxes.
+6. **08** draws the time-lag comparison on the quality-controlled fluxes, one
+   figure per gas: the figures prepared for the paper (N₂O in the main text, CH₄ in
+   the supplement).
 7. **09** repeats the figures of notebook 04 on the quality-controlled fluxes.
-8. **SUPPL** supplements notebook 03 by reading the same merged table along the
+8. **SUPPL** (lag diagnostics) supplements notebook 03 by reading the same merged table along the
    time lag instead of along time.
+9. **SUPPL** (low-flux bias) supplements notebook 09 by comparing the variants
+   with PWB$^{OPT}$ separately for weeks of low, medium and high flux
+   ([description](docs/low-flux-bias.md)).
 
 Notebooks 03 and 04 are the Level-1 (pre-quality-control) counterparts of 08 and
 09. Reading and plotting are kept apart on the Level-1 side: 02 builds the merged
