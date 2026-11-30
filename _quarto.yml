@@ -16,6 +16,8 @@ project:
     - notebooks/08_merged_analyzers_full_year.ipynb
     - notebooks/09_cumulative_qc_fluxes.ipynb
     - notebooks/SUPPL_level1_lag_diagnostics.ipynb
+    - notebooks/SUPPL_qc_lowflux_bias.ipynb
+    - docs/low-flux-bias.md
     - docs/figure-gallery.md
 
 website:
@@ -55,6 +57,8 @@ website:
       - section: "Supplement"
         contents:
           - notebooks/SUPPL_level1_lag_diagnostics.ipynb
+          - notebooks/SUPPL_qc_lowflux_bias.ipynb
+          - docs/low-flux-bias.md
       - docs/figure-gallery.md
   page-footer:
     center: "Lukas Hörtnagl, ETH Zürich"
