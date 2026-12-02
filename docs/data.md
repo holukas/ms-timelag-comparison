@@ -111,10 +111,11 @@ meteorological columns from the CH-Cha flux product FP2025.3 (2005 to 2024):
 rain (`PREC_RAIN_TOT_GF1_0.5_1`, mm per half hour), soil water content at 5 and
 15 cm (`SWC_GF1_0.05_1`, `SWC_GF1_0.15_1`, %), and soil temperature at 4 cm
 (`TS_GF1_0.04_1`, °C). Soil water content has no data from mid-September to late
-November 2021. [Notebook 03](../notebooks/03_level1_merged_figures.ipynb) draws
-the rain periods (runs of half hours with at least 0.1 mm, breaks under an hour
-joined) as grey bands along the top edge of the N₂O flux panels; the other
-columns are kept for reference.
+November 2021. Notebooks [03](../notebooks/03_level1_merged_figures.ipynb) and
+[08](../notebooks/08_merged_analyzers_full_year.ipynb) draw the rain periods (runs
+of half hours with at least 0.1 mm, breaks under an hour joined) as a teal strip
+above the flux and time-lag columns, each period at least one day wide so that
+short showers stay visible; the other columns are kept for reference.
 
 ## `00-pwb_tlag_summary/`
 
