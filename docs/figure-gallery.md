@@ -12,64 +12,58 @@ Both are drawn by [notebook 08](../notebooks/08_merged_analyzers_full_year.ipynb
 from the quality-controlled fluxes of
 [notebook 05](../notebooks/05_flux_processing_chain.ipynb). The figure labels
 `XLAG-N2OX` and `XLAG-CH4X` are placeholders for the numbering of the paper. Each
-figure is also saved as a PDF next to the PNG.
+figure is also saved as a PDF next to the PNG. The numbers behind the captions, with
+their confidence intervals, are printed by notebook 08 ("Numbers for the caption").
+The thick lines are drawn where a 15-day window holds at least 40 half-hours on at
+least 7 days.
 
-![**Figure XLAG-N2OX:** Effect of the time-lag method on half-hourly N₂O fluxes at
-the Chamau grassland site (CH-Cha, Switzerland) in 2021. N₂O was measured with a
-quantum cascade laser (QCL, mini-QCLAS, Aerodyne Research Inc., MA, USA) from 1 Jan
-until 20 Jul and with a laser spectrometer (LGR, GLA351-N2OM1, Los Gatos Research,
-Mountain View, CA, USA) from 22 Jul until 31 Dec. Rows: the benchmark, pre-whitening
-with block bootstrap and the optimisation rule of Vitale et al. (2024)
-(PWB$^{OPT}$; ±10 s window, 99 resamples; shaded, a to c); covariance maximisation
-in a 0 to 10 s window with a default lag replacing lags at a window edge (d to f);
-covariance maximisation in a narrow window with the same default (CM$^{CTR}$; 0.40
-to 0.90 s for QCL, 1.50 to 3.30 s for LGR; g to i); and a constant lag fixed at the
-modal lag of a wide-window covariance maximisation of the same data (0.60 s for
-QCL, 1.75 s for LGR; j to l). Because the narrow window and the constant lag are
-derived from the same data, their agreement with PWB$^{OPT}$ partly holds by
-construction. Only measured, quality-controlled fluxes are used (quality flags,
-outlier removal, USTAR filtering; no gap-filling), restricted to the half-hours that
-pass quality control in all four runs (2295 QCL and 1536 LGR half-hours; 2359 to
-2848 and 1607 to 1919 per run). (a) Half-hourly flux and (d, g, j) half-hourly
-difference to PWB$^{OPT}$, on symmetric log axes that are linear within
-±0.1 nmol m⁻² s⁻¹ (a) and ±0.01 nmol m⁻² s⁻¹ (d, g, j); triangles mark differences
-outside the axis range; thick lines show the 15-day running median of the daily
-median difference. Σ: measured sum over these half-hours in kg N₂O-N ha⁻¹, with
-the difference of the sum to PWB$^{OPT}$; its 95 % confidence interval from a 7-day
-block bootstrap is 1.6 to 7.9 % (QCL) and 2.6 to 6.7 % (LGR) for CM + default, 1.1 to
-4.3 % and 2.2 to 5.3 % for CM$^{CTR}$, and −0.9 to 0.5 % and −2.5 to −1.6 % for the
-constant lag. (b, e, h, k) Time lag of every half-hour, square-root axis. (c, f, i,
-l) Share of half-hours per 0.2 s lag bin, log share axis. After quality control,
-22 % (QCL) and 19 % (LGR) of the CM + default lags lie more than 0.5 s from the
-PWB$^{OPT}$ lag of the same half-hour (46 % and 48 % before), against 0 % and 11 %
-for CM$^{CTR}$ and 1 % and 2 % for the constant lag. Faint purple lines: management
-events, with letter codes above panel a (explained in the legend); teal strip above:
-rain; dashed line: instrument changeover; dotted line: grassland renewal (T). The equivalent figure for CH₄ is shown in the
-Supplement (Fig. XLAG-CH4X).](../figures/08_timelag_comparison_n2o.png){#fig-paper-n2o}
+![**Figure XLAG-N2OX:** Half-hourly N₂O fluxes in 2021 at the Chamau grassland site
+(CH-Cha, Switzerland) and the time lags used in the flux calculations. N₂O was
+measured with a quantum cascade laser (QCL, mini-QCLAS, Aerodyne Research Inc., MA,
+USA; blue) from 1 Jan until 20 Jul and with a laser spectrometer (LGR, GLA351-N2OM1,
+Los Gatos Research, Mountain View, CA, USA; orange) from 22 Jul until 31 Dec. Only
+measured, quality-controlled half-hours that pass quality control in all four runs
+are shown (QCL n = 2295, LGR n = 1536). Rows: PWB$^{OPT}$, pre-whitening with
+block-bootstrap cross-correlation (Vitale et al., 2024; ±10 s window), used as the
+reference (a to c, shaded); CM + default, covariance maximisation in a 0 to 10 s
+window, where a default lag replaces lags found at the window edge (d to f);
+CM$^{CTR}$, the same but constrained to a narrow window (QCL 0.40 to 0.90 s, LGR 1.50
+to 3.30 s; g to i); and a constant lag fixed at the default lag (QCL 0.60 s, LGR
+1.75 s; j to l). The default lag and the narrow windows were set from an exploratory
+wide-window run on the same data, so (g to l) represent a best case in which the lag
+is already approximately known. Columns: flux (a) and its difference to PWB$^{OPT}$
+(d, g, j) on symmetric log axes, with the 15-day running median of the difference
+(thick line), triangles for values outside the axis range, and the sum over the
+shown half-hours (Σ, kg N₂O-N ha⁻¹, with % difference to PWB$^{OPT}$); lag used (b,
+e, h, k); and the share of those lags per instrument in 0.1 s bins (c, f, i, l).
+Vertical lines mark the instrument changeover (dashed), the grassland renewal
+(dotted, T) and other management events (purple, letters explained in the legend);
+the teal strip marks rain. The equivalent figure for CH₄ is shown in the Supplement
+(Fig. XLAG-CH4X).](../figures/08_timelag_comparison_n2o.png){#fig-paper-n2o}
 
-![**Figure XLAG-CH4X:** Effect of the time-lag method on half-hourly CH₄ fluxes at
-the Chamau grassland site (CH-Cha, Switzerland) in 2021. CH₄ was measured with a
-quantum cascade laser (QCL, mini-QCLAS, Aerodyne Research Inc., MA, USA) from 1 Jan
-until 20 Jul and with a laser spectrometer (LGR, GLA351-N2OM1, Los Gatos Research,
-Mountain View, CA, USA) from 22 Jul until 31 Dec. Rows as in Fig. XLAG-N2OX:
-PWB$^{OPT}$ (benchmark, shaded, a to c), CM + default (d to f), CM$^{CTR}$ (0.45 to
-0.90 s for QCL, 1.50 to 3.30 s for LGR; g to i) and a constant lag at the modal
-wide-window lag of the same data (0.65 s for QCL, 1.75 s for LGR; j to l). Only
-measured, quality-controlled fluxes are used, restricted to the half-hours that pass
-quality control in all four runs (1310 QCL and 703 LGR half-hours; 1324 to 1594 and
-717 to 880 per run). (a) Half-hourly flux and (d, g, j) half-hourly difference to
-PWB$^{OPT}$, on symmetric log axes that are linear within ±10 nmol m⁻² s⁻¹ (a) and
-±0.1 nmol m⁻² s⁻¹ (d, g, j); triangles mark differences outside the axis range.
-Σ: measured sum over these half-hours in kg CH₄-C ha⁻¹, with the difference of the
-sum to PWB$^{OPT}$; its 95 % confidence interval from a 7-day block bootstrap is −4.7
-to −1.1 % (QCL) and 1.2 to 4.7 % (LGR) for CM + default, 0.5 to 0.8 % and 1.7 to
-3.3 % for CM$^{CTR}$, and −0.4 to 0.1 % and 0.1 to 0.7 % for the constant lag.
-(b, e, h, k) Time lag of every half-hour, square-root axis. (c, f, i, l) Share of
-half-hours per 0.2 s lag bin, log share axis. After quality control, 37 % (QCL) and
-42 % (LGR) of the CM + default lags lie more than 0.5 s from the PWB$^{OPT}$ lag of the
-same half-hour (52 % and 57 % before), against 0 % and 17 % for CM$^{CTR}$ and 0 %
-and 2 % for the constant lag. Running medians, event lines, letter codes and rain
-strip as in Fig. XLAG-N2OX.](../figures/08_timelag_comparison_ch4.png){#fig-paper-ch4}
+![**Figure XLAG-CH4X:** Half-hourly CH₄ fluxes in 2021 at the Chamau grassland site
+(CH-Cha, Switzerland) and the time lags used in the flux calculations. CH₄ was
+measured with a quantum cascade laser (QCL, mini-QCLAS, Aerodyne Research Inc., MA,
+USA; blue) from 1 Jan until 20 Jul and with a laser spectrometer (LGR, GLA351-N2OM1,
+Los Gatos Research, Mountain View, CA, USA; orange) from 22 Jul until 31 Dec. Only
+measured, quality-controlled half-hours that pass quality control in all four runs
+are shown (QCL n = 1310, LGR n = 703). Rows: PWB$^{OPT}$, pre-whitening with
+block-bootstrap cross-correlation (Vitale et al., 2024; ±10 s window), used as the
+reference (a to c, shaded); CM + default, covariance maximisation in a 0 to 10 s
+window, where a default lag replaces lags found at the window edge (d to f);
+CM$^{CTR}$, the same but constrained to a narrow window (QCL 0.45 to 0.90 s, LGR 1.50
+to 3.30 s; g to i); and a constant lag fixed at the default lag (QCL 0.65 s, LGR
+1.75 s; j to l). The default lag and the narrow windows were set from an exploratory
+wide-window run on the same data, so (g to l) represent a best case in which the lag
+is already approximately known. Columns: flux (a) and its difference to PWB$^{OPT}$
+(d, g, j) on symmetric log axes, with the 15-day running median of the difference
+(thick line), triangles for values outside the axis range, and the sum over the
+shown half-hours (Σ, g CH₄-C m⁻², with % difference to PWB$^{OPT}$); lag used (b,
+e, h, k); and the share of those lags per instrument in 0.1 s bins (c, f, i, l).
+Vertical lines mark the instrument changeover (dashed), the grassland renewal
+(dotted, T) and other management events (purple, letters explained in the legend);
+the teal strip marks rain. The equivalent figure for N₂O is shown in the main text
+(Fig. XLAG-N2OX).](../figures/08_timelag_comparison_ch4.png){#fig-paper-ch4}
 
 ## The same figure before quality control
 

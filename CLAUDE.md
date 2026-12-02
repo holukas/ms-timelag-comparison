@@ -76,7 +76,8 @@ data/00-eddypro_settings/                        EddyPro .eddypro + .metadata fi
 data/00-management/                              CH-Cha management record (.xlsx),
                                                  events drawn in notebook 03
 data/00-meteo/                                   2021 rain, SWC, TS subset of FP2025.3,
-                                                 rain drawn in the N2O flux panels (nb 03)
+                                                 rain drawn as a strip above the time
+                                                 columns (nb 03, 08)
 data/00-pwb_tlag_summary/                        PWB (*-5) tlag summary CSVs
 data/01-eddypro_fluxes_level-1_parquet/          flux CSVs as Parquet  (notebook 01)
 data/01-pwb_tlag_summary_parquet/                PWB tlag as Parquet   (notebook 01)
@@ -226,8 +227,11 @@ paper figure, one per gas (`figures/08_timelag_comparison_*.png` at 600 dpi and
 (reference, shaded), CM + default, CM$^{CTR}$ and constant lag (`*-1` is left out,
 it differs from `*-2` by under one percentage point after QC); columns the
 half-hourly flux (difference to PWB$^{OPT}$ in the method rows, symmetric log
-axes, Σ labels with the measured sums and the paired % difference), the
-half-hourly time lag (square-root axis) and the lag distribution. Only half-hours
+axes, Σ labels with the measured sums and the paired % difference; sums in
+kg N₂O-N ha⁻¹ and g CH₄-C m⁻², set per gas in `SUM_UNIT`; a 15-day running median
+of the half-hourly differences, drawn where a window holds at least `MED_MIN_N`
+half-hours on `MED_MIN_DAYS` days), the half-hourly time lag (square-root axis) and
+the lag distribution (0.1 s bins, two 20 Hz sampling steps). Only half-hours
 that pass QC in all four runs are used, and the notebook prints the numbers for the
 caption (sums with 7-day block-bootstrap CIs, n per run, lag shares more than
 0.5 s from PWB$^{OPT}$ before and after QC). The figure code is shared with `03`:
